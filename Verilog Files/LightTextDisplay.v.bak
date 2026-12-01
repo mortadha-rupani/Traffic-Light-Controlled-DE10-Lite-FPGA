@@ -1,0 +1,58 @@
+module LightTextDisplay(
+	input Red,
+	input Amber,
+	input Green,
+	output [6:0] HexT2,
+	output [6:0] HexT3,
+	output [6:0] HexT4,
+	output [6:0] HexT5
+);
+
+	assign HexT5[0] = 1'b1;
+	assign HexT5[1] = 1'b1;
+	assign HexT5[2] = 1'b1;
+	assign HexT5[3] = 1'b1;
+	assign HexT5[4] = 1'b1;
+	assign HexT5[5] = 1'b1;
+	assign HexT5[6] = 1'b1;
+
+	// HEX4 = first letter
+	// Red   -> r
+	// Green -> G
+	// Amber -> A
+
+	assign HexT4[0] = Red | Amber;       // a
+	assign HexT4[1] = Red;               // b
+	assign HexT4[2] = Red;               // c
+	assign HexT4[3] = 1'b1;              // d
+	assign HexT4[4] = 1'b0;              // e
+	assign HexT4[5] = Red;               // f
+	assign HexT4[6] = 1'b0;              // g
+
+	// HEX3 = second letter
+	// Red   -> E
+	// Green -> r
+	// Amber -> b
+
+	assign HexT3[0] = Red | Green | Amber;   // a
+	assign HexT3[1] = Red | Green | Amber;   // b
+	assign HexT3[2] = Red | Green;           // c
+	assign HexT3[3] = Green;                 // d
+	assign HexT3[4] = 1'b0;                  // e
+	assign HexT3[5] = Green | Amber;         // f
+	assign HexT3[6] = 1'b0;                  // g
+
+	// HEX2 = third letter
+	// Red   -> d
+	// Green -> n
+	// Amber -> r
+
+	assign HexT2[0] = 1'b1;                  // a
+	assign HexT2[1] = Amber;                 // b
+	assign HexT2[2] = Green | Amber;         // c
+	assign HexT2[3] = Green | Amber;         // d
+	assign HexT2[4] = 1'b0;                  // e
+	assign HexT2[5] = 1'b1;                  // f
+	assign HexT2[6] = 1'b0;                  // g
+
+endmodule

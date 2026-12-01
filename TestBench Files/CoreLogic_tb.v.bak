@@ -1,0 +1,54 @@
+`timescale 1 ns/100 ps
+
+module CoreLogic_tb;
+
+	reg CLK;
+	reg CLK_sync;
+	reg rst_n;
+	wire [5:0] ControlSignal;
+
+	// Clock generation
+	always begin
+		#10;
+		CLK <= ~CLK;
+	end
+
+	// Optional sync clock generation
+	always begin
+		#5;
+		CLK_sync <= ~CLK_sync;
+	end
+
+	initial begin
+		// Initial values
+		CLK      <= 1'b0;
+		CLK_sync <= 1'b0;
+		rst_n    <= 1'b0;
+
+		// Hold reset low first
+		#20;
+		rst_n <= 1'b1;
+
+		// Run long enough to see:
+		// Red (10 counts) -> Amber (3 counts) -> Green (10 counts) -> Amber (3 counts)
+		#600;
+
+		// Reset again to check return to default state
+		rst_n <= 1'b0;
+		#20;
+		rst_n <= 1'b1;
+
+		// Run a bit more
+		#200;
+
+		$stop;
+	end
+
+	CoreLogic dut (
+		CLK,
+		CLK_sync,
+		rst_n,
+		ControlSignal
+	);
+
+endmodule

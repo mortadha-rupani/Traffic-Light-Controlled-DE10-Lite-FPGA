@@ -1,0 +1,52 @@
+`timescale 1 ns / 100 ps
+
+module MainCode_tb;
+
+	reg CLK_50MHz;
+	reg rst_n;
+	wire [6:0] HexH;
+	wire [6:0] HexL;
+	wire Green;
+	wire Red;
+	wire Amber;
+
+	// 50 MHz clock -> 20 ns period
+	always begin
+		#10;
+		CLK_50MHz <= ~CLK_50MHz;
+	end
+
+	initial begin
+		// Initial values
+		CLK_50MHz <= 1'b0;
+		rst_n     <= 1'b0;
+
+		// Hold reset low first
+		#40;
+		rst_n <= 1'b1;
+
+		// Run for a while
+		#1000000000;
+
+		// Reset again
+		rst_n <= 1'b0;
+		#40;
+		rst_n <= 1'b1;
+
+		// Run a little longer
+		#200000000;
+
+		$stop;
+	end
+
+	MainCode dut(
+		CLK_50MHz,
+		rst_n,
+		HexH,
+		HexL,
+		Green,
+		Red,
+		Amber
+	);
+
+endmodule

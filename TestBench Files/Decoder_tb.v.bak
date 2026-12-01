@@ -1,0 +1,47 @@
+`timescale 1 ns/100 ps
+
+module Decoder_tb;
+
+	reg [5:0] ControlSignal;
+	wire [3:0] Count;
+	wire Green;
+	wire Red;
+	wire Amber;
+
+	initial begin
+		// Red phase: start and end
+		ControlSignal <= 6'b00_0000;   // Red, up-count 0  -> display 10
+		#20;
+		ControlSignal <= 6'b00_1001;   // Red, up-count 9  -> display 1
+		#20;
+
+		// Amber after red: start and end
+		ControlSignal <= 6'b01_0000;   // Amber, up-count 0 -> display 3
+		#20;
+		ControlSignal <= 6'b01_0010;   // Amber, up-count 2 -> display 1
+		#20;
+
+		// Green phase: start and end
+		ControlSignal <= 6'b10_0000;   // Green, up-count 0 -> display 10
+		#20;
+		ControlSignal <= 6'b10_1001;   // Green, up-count 9 -> display 1
+		#20;
+
+		// Amber after green: start and end
+		ControlSignal <= 6'b11_0000;   // Amber, up-count 0 -> display 3
+		#20;
+		ControlSignal <= 6'b11_0010;   // Amber, up-count 2 -> display 1
+		#20;
+
+		$stop;
+	end
+
+	Decoder dut (
+		ControlSignal,
+		Count,
+		Green,
+		Red,
+		Amber
+	);
+
+endmodule

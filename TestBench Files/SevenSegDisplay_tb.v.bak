@@ -1,0 +1,37 @@
+`timescale 1 ns / 100 ps
+
+module SevenSegDisplay_tb;
+
+	reg [3:0] Count;
+	wire [6:0] SevenSegH;
+	wire [6:0] SevenSegL;
+
+	SevenSegDisplay dut(
+		.Count(Count),
+		.SevenSegH(SevenSegH),
+		.SevenSegL(SevenSegL)
+	);
+
+	initial begin
+		Count = 4'd0;    // should display 00
+		#20;
+
+		Count = 4'd1;    // should display 01
+		#20;
+
+		Count = 4'd3;    // should display 03
+		#20;
+
+		Count = 4'd9;    // should display 09
+		#20;
+
+		Count = 4'd10;   // should display 10
+		#20;
+
+		Count = 4'd15;   // should display 15
+		#20;
+
+		$stop;
+	end
+
+endmodule

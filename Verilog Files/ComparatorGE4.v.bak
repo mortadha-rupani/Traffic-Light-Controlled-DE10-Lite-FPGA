@@ -1,0 +1,35 @@
+module ComparatorGE4(
+    input [3:0] A,
+    input [3:0] B,
+    output GE
+);
+
+    wire eq3, eq2, eq1, eq0;
+    wire gt3, gt2, gt1, gt0;
+
+    xnor(eq3, A[3], B[3]);
+    xnor(eq2, A[2], B[2]);
+    xnor(eq1, A[1], B[1]);
+    xnor(eq0, A[0], B[0]);
+
+    wire b3_n, b2_n, b1_n, b0_n;
+    not(b3_n, B[3]);
+    not(b2_n, B[2]);
+    not(b1_n, B[1]);
+    not(b0_n, B[0]);
+
+    and(gt3, A[3], b3_n);
+    and(gt2, A[2], b2_n);
+    and(gt1, A[1], b1_n);
+    and(gt0, A[0], b0_n);
+
+    wire t2, t1, t0, all_eq;
+
+    assign t2 = eq3 & gt2;
+    assign t1 = eq3 & eq2 & gt1;
+    assign t0 = eq3 & eq2 & eq1 & gt0;
+    assign all_eq = eq3 & eq2 & eq1 & eq0;
+
+    assign GE = gt3 | t2 | t1 | t0 | all_eq;
+
+endmodule

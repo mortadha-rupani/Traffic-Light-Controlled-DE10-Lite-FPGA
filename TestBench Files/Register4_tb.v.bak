@@ -1,0 +1,62 @@
+`timescale 1 ns / 100 ps
+
+module Register4_tb;
+
+    reg CLK;
+    reg rst_n;
+    reg [3:0] D;
+    wire [3:0] Q;
+
+    integer i;
+
+    // 20 ns clock period
+    always begin
+        #10;
+        CLK <= ~CLK;
+    end
+
+    initial begin
+        // Initial values
+        CLK   <= 1'b0;
+        rst_n <= 1'b0;
+        D     <= 4'b0000;
+
+        // Hold reset active first
+        #20;
+
+        // Release reset
+        rst_n <= 1'b1;
+
+        // Load different 4-bit values into the register
+        for (i = 0; i < 8; i = i + 1) begin
+            D <= i;
+            #20;
+        end
+
+        // Test asynchronous reset while running
+        rst_n <= 1'b0;
+        #20;
+
+        // Release reset and load more values
+        rst_n <= 1'b1;
+
+        D <= 4'b1010;
+        #20;
+
+        D <= 4'b0101;
+        #20;
+
+        D <= 4'b1111;
+        #20;
+
+        $stop;
+    end
+
+    Register4 dut (
+        .CLK(CLK),
+        .rst_n(rst_n),
+        .D(D),
+        .Q(Q)
+    );
+
+endmodule

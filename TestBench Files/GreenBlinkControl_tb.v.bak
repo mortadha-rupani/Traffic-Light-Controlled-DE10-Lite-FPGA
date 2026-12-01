@@ -1,0 +1,81 @@
+`timescale 1 ns / 100 ps
+
+module GreenBlinkControl_tb;
+
+	reg GreenNorm;
+	reg CLK_sync;
+	reg [3:0] Count;
+	wire Green;
+
+	integer i;
+
+	// Generate a slow test CLK_sync
+	always begin
+		#10;
+		CLK_sync <= ~CLK_sync;
+	end
+
+	initial begin
+		CLK_sync  <= 1'b0;
+		GreenNorm <= 1'b0;
+		Count     <= 4'd0;
+
+		// Case 1: GreenNorm = 0
+		// Green should stay 0 regardless of Count or CLK_sync
+		for (i = 0; i < 5; i = i + 1) begin
+			Count <= i[3:0];
+			#20;
+		end
+
+		// Case 2: GreenNorm = 1 and Count = 10 to 4
+		// Green should stay solid ON
+		GreenNorm <= 1'b1;
+
+		Count <= 4'd10;
+		#20;
+
+		Count <= 4'd9;
+		#20;
+
+		Count <= 4'd8;
+		#20;
+
+		Count <= 4'd7;
+		#20;
+
+		Count <= 4'd6;
+		#20;
+
+		Count <= 4'd5;
+		#20;
+
+		Count <= 4'd4;
+		#20;
+
+		// Case 3: GreenNorm = 1 and Count = 3, 2, 1
+		// Green should follow CLK_sync
+		Count <= 4'd3;
+		#40;
+
+		Count <= 4'd2;
+		#40;
+
+		Count <= 4'd1;
+		#40;
+
+		// Optional check: Count = 0
+		// Your current logic also makes Green follow CLK_sync at Count = 0
+		Count <= 4'd0;
+		#40;
+
+		$stop;
+	end
+
+	GreenBlinkControl dut(
+		GreenNorm,
+		CLK_sync,
+		Count,
+		Green
+	);
+
+endmodule

@@ -1,0 +1,28 @@
+module PedestrianRequestLatch(
+	input CLK,
+	input rst_n,
+	input PedButton,
+	input ClearRequest,
+	output PedRequest
+);
+
+	wire request_or_button;
+	wire next_request;
+
+	or(request_or_button, PedRequest, PedButton);
+
+	Mux2to1_1bit clear_mux(
+		request_or_button,
+		1'b0,
+		ClearRequest,
+		next_request
+	);
+
+	DFF_1bit request_ff(
+		CLK,
+		rst_n,
+		next_request,
+		PedRequest
+	);
+
+endmodule

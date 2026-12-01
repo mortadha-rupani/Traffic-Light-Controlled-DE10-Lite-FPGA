@@ -1,0 +1,45 @@
+`timescale 1 ns/100 ps
+
+module ClockDivider_tb;
+
+    reg CLK_50MHz;
+    reg rst_n;
+    wire CLK_1Hz;
+    wire CLK_sync;
+
+    // 50 MHz clock -> 20 ns period
+    always begin
+        #10;
+        CLK_50MHz <= ~CLK_50MHz;
+    end
+
+    initial begin
+        // Initial state
+        CLK_50MHz <= 1'b0;
+        rst_n     <= 1'b0;
+
+        // Hold reset low first
+        #40;
+        rst_n <= 1'b1;
+
+        #20000000;
+
+        // Assert reset again and check outputs return low
+        rst_n <= 1'b0;
+        #100;
+        rst_n <= 1'b1;
+
+        // Run a little longer
+        #10000000;
+
+        $stop;
+    end
+
+    ClockDivider dut (
+        CLK_50MHz,
+        rst_n,
+        CLK_1Hz,
+        CLK_sync
+    );
+
+endmodule

@@ -1,0 +1,27 @@
+module GreenBlinkControl(
+	input GreenNorm,
+	input CLK_sync,
+	input [3:0] Count,
+	output Green
+);
+
+	wire not_count3;
+	wire not_count2;
+	wire last_three;
+	wire green_select;
+
+	not(not_count3, Count[3]);
+	not(not_count2, Count[2]);
+
+	and(last_three, not_count3, not_count2);
+
+	Mux2to1_1bit green_blink_mux(
+		1'b1,
+		CLK_sync,
+		last_three,
+		green_select
+	);
+
+	and(Green, GreenNorm, green_select);
+
+endmodule
