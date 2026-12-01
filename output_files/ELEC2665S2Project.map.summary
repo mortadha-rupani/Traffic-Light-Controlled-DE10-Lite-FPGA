@@ -1,0 +1,16 @@
+Analysis & Synthesis Status : Successful - Wed May 13 10:57:30 2026
+Quartus Prime Version : 22.1std.2 Build 922 07/20/2023 SC Lite Edition
+Revision Name : ELEC2665S2Project
+Top-level Entity Name : MainCode
+Family : MAX 10
+Total logic elements : 126
+    Total combinational functions : 126
+    Dedicated logic registers : 58
+Total registers : 58
+Total pins : 48
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0
+UFM blocks : 0
+ADC blocks : 0

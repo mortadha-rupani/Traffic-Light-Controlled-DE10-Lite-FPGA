@@ -1,0 +1,77 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'CLK_50MHz'
+Slack : -3.545
+TNS   : -80.141
+
+Type  : Slow 1200mV 85C Model Setup 'ClockDivider:clkdiv|CLK_1Hz'
+Slack : -1.393
+TNS   : -9.937
+
+Type  : Slow 1200mV 85C Model Hold 'CLK_50MHz'
+Slack : 0.331
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'ClockDivider:clkdiv|CLK_1Hz'
+Slack : 0.331
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'CLK_50MHz'
+Slack : -3.000
+TNS   : -64.100
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'ClockDivider:clkdiv|CLK_1Hz'
+Slack : -1.222
+TNS   : -9.776
+
+Type  : Slow 1200mV 0C Model Setup 'CLK_50MHz'
+Slack : -3.111
+TNS   : -67.624
+
+Type  : Slow 1200mV 0C Model Setup 'ClockDivider:clkdiv|CLK_1Hz'
+Slack : -1.187
+TNS   : -8.377
+
+Type  : Slow 1200mV 0C Model Hold 'CLK_50MHz'
+Slack : 0.300
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'ClockDivider:clkdiv|CLK_1Hz'
+Slack : 0.300
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'CLK_50MHz'
+Slack : -3.000
+TNS   : -64.100
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'ClockDivider:clkdiv|CLK_1Hz'
+Slack : -1.222
+TNS   : -9.776
+
+Type  : Fast 1200mV 0C Model Setup 'CLK_50MHz'
+Slack : -1.231
+TNS   : -15.029
+
+Type  : Fast 1200mV 0C Model Setup 'ClockDivider:clkdiv|CLK_1Hz'
+Slack : -0.118
+TNS   : -0.526
+
+Type  : Fast 1200mV 0C Model Hold 'CLK_50MHz'
+Slack : 0.152
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'ClockDivider:clkdiv|CLK_1Hz'
+Slack : 0.152
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'CLK_50MHz'
+Slack : -3.000
+TNS   : -61.532
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'ClockDivider:clkdiv|CLK_1Hz'
+Slack : -1.000
+TNS   : -8.000
+
+------------------------------------------------------------

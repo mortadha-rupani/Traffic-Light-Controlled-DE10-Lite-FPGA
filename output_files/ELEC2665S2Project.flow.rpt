@@ -1,0 +1,196 @@
+Flow report for ELEC2665S2Project
+Wed May 13 10:58:33 2026
+Quartus Prime Version 22.1std.2 Build 922 07/20/2023 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Flow Summary
+  3. Flow Settings
+  4. Flow Non-Default Global Settings
+  5. Flow Elapsed Time
+  6. Flow OS Summary
+  7. Flow Log
+  8. Flow Messages
+  9. Flow Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2023  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++-------------------------------------------------------------------------------------+
+; Flow Summary                                                                        ;
++------------------------------------+------------------------------------------------+
+; Flow Status                        ; Successful - Wed May 13 10:58:33 2026          ;
+; Quartus Prime Version              ; 22.1std.2 Build 922 07/20/2023 SC Lite Edition ;
+; Revision Name                      ; ELEC2665S2Project                              ;
+; Top-level Entity Name              ; MainCode                                       ;
+; Family                             ; MAX 10                                         ;
+; Device                             ; 10M50DAF484C6GES                               ;
+; Timing Models                      ; Preliminary                                    ;
+; Total logic elements               ; 128 / 49,760 ( < 1 % )                         ;
+;     Total combinational functions  ; 127 / 49,760 ( < 1 % )                         ;
+;     Dedicated logic registers      ; 58 / 49,760 ( < 1 % )                          ;
+; Total registers                    ; 58                                             ;
+; Total pins                         ; 48 / 360 ( 13 % )                              ;
+; Total virtual pins                 ; 0                                              ;
+; Total memory bits                  ; 0 / 1,677,312 ( 0 % )                          ;
+; Embedded Multiplier 9-bit elements ; 0 / 288 ( 0 % )                                ;
+; Total PLLs                         ; 0 / 4 ( 0 % )                                  ;
+; UFM blocks                         ; 0 / 1 ( 0 % )                                  ;
+; ADC blocks                         ; 0 / 2 ( 0 % )                                  ;
++------------------------------------+------------------------------------------------+
+
+
++-----------------------------------------+
+; Flow Settings                           ;
++-------------------+---------------------+
+; Option            ; Setting             ;
++-------------------+---------------------+
+; Start date & time ; 05/13/2026 10:57:05 ;
+; Main task         ; Compilation         ;
+; Revision Name     ; ELEC2665S2Project   ;
++-------------------+---------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------+
+; Flow Non-Default Global Settings                                                                                                       ;
++--------------------------------------+----------------------------------------+-------------------+-------------+----------------------+
+; Assignment Name                      ; Value                                  ; Default Value     ; Entity Name ; Section Id           ;
++--------------------------------------+----------------------------------------+-------------------+-------------+----------------------+
+; COMPILER_SIGNATURE_ID                ; 88974384931013.177866622419236         ; --                ; --          ; --                   ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; CoreLogic_tb         ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; SevenSegDisplay_tb   ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; Mux2to1_1bit_tb      ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; LightTextDisplay_tb  ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; DFF_1bit_tb          ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; bcd_to_7seg_tb       ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; CounterUnit_tb       ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; binary_to_bcd_tb     ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; MainCode_tb          ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; Mux2to1_4bit_tb      ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; ClockDivider_tb      ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; Register4_tb         ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; StateDecode_tb       ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; Decoder_tb           ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; GreenBlinkControl_tb ;
+; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --                ; --          ; ComparatorGE4_tb     ;
+; EDA_NATIVELINK_SIMULATION_TEST_BENCH ; Decoder_tb                             ; --                ; --          ; eda_simulation       ;
+; EDA_OUTPUT_DATA_FORMAT               ; Verilog Hdl                            ; --                ; --          ; eda_simulation       ;
+; EDA_SIMULATION_TOOL                  ; Questa Intel FPGA (Verilog)            ; <None>            ; --          ; --                   ;
+; EDA_TEST_BENCH_ENABLE_STATUS         ; TEST_BENCH_MODE                        ; --                ; --          ; eda_simulation       ;
+; EDA_TEST_BENCH_FILE                  ; CoreLogic_tb.v                         ; --                ; --          ; CoreLogic_tb         ;
+; EDA_TEST_BENCH_FILE                  ; SevenSegDisplay_tb.v                   ; --                ; --          ; SevenSegDisplay_tb   ;
+; EDA_TEST_BENCH_FILE                  ; Mux2to1_1bit_tb.v                      ; --                ; --          ; Mux2to1_1bit_tb      ;
+; EDA_TEST_BENCH_FILE                  ; LightTextDisplay_tb.v                  ; --                ; --          ; LightTextDisplay_tb  ;
+; EDA_TEST_BENCH_FILE                  ; DFF_1bit_tb.v                          ; --                ; --          ; DFF_1bit_tb          ;
+; EDA_TEST_BENCH_FILE                  ; bcd_to_7seg_tb.v                       ; --                ; --          ; bcd_to_7seg_tb       ;
+; EDA_TEST_BENCH_FILE                  ; CounterUnit_tb.v                       ; --                ; --          ; CounterUnit_tb       ;
+; EDA_TEST_BENCH_FILE                  ; binary_to_bcd_tb.v                     ; --                ; --          ; binary_to_bcd_tb     ;
+; EDA_TEST_BENCH_FILE                  ; MainCode_tb.v                          ; --                ; --          ; MainCode_tb          ;
+; EDA_TEST_BENCH_FILE                  ; Mux2to1_4bit_tb.v                      ; --                ; --          ; Mux2to1_4bit_tb      ;
+; EDA_TEST_BENCH_FILE                  ; ClockDivider_tb.v                      ; --                ; --          ; ClockDivider_tb      ;
+; EDA_TEST_BENCH_FILE                  ; Register4_tb.v                         ; --                ; --          ; Register4_tb         ;
+; EDA_TEST_BENCH_FILE                  ; StateDecode_tb.v                       ; --                ; --          ; StateDecode_tb       ;
+; EDA_TEST_BENCH_FILE                  ; Decoder_tb.v                           ; --                ; --          ; Decoder_tb           ;
+; EDA_TEST_BENCH_FILE                  ; GreenBlinkControl_tb.v                 ; --                ; --          ; GreenBlinkControl_tb ;
+; EDA_TEST_BENCH_FILE                  ; ComparatorGE4_tb.v                     ; --                ; --          ; ComparatorGE4_tb     ;
+; EDA_TEST_BENCH_MODULE_NAME           ; CoreLogic_tb                           ; --                ; --          ; CoreLogic_tb         ;
+; EDA_TEST_BENCH_MODULE_NAME           ; SevenSegDisplay_tb                     ; --                ; --          ; SevenSegDisplay_tb   ;
+; EDA_TEST_BENCH_MODULE_NAME           ; Mux2to1_1bit_tb                        ; --                ; --          ; Mux2to1_1bit_tb      ;
+; EDA_TEST_BENCH_MODULE_NAME           ; LightTextDisplay_tb                    ; --                ; --          ; LightTextDisplay_tb  ;
+; EDA_TEST_BENCH_MODULE_NAME           ; DFF_1bit_tb                            ; --                ; --          ; DFF_1bit_tb          ;
+; EDA_TEST_BENCH_MODULE_NAME           ; bcd_to_7seg_tb                         ; --                ; --          ; bcd_to_7seg_tb       ;
+; EDA_TEST_BENCH_MODULE_NAME           ; CounterUnit_tb                         ; --                ; --          ; CounterUnit_tb       ;
+; EDA_TEST_BENCH_MODULE_NAME           ; binary_to_bcd_tb                       ; --                ; --          ; binary_to_bcd_tb     ;
+; EDA_TEST_BENCH_MODULE_NAME           ; MainCode_tb                            ; --                ; --          ; MainCode_tb          ;
+; EDA_TEST_BENCH_MODULE_NAME           ; Mux2to1_4bit_tb                        ; --                ; --          ; Mux2to1_4bit_tb      ;
+; EDA_TEST_BENCH_MODULE_NAME           ; ClockDivider_tb                        ; --                ; --          ; ClockDivider_tb      ;
+; EDA_TEST_BENCH_MODULE_NAME           ; Register4_tb                           ; --                ; --          ; Register4_tb         ;
+; EDA_TEST_BENCH_MODULE_NAME           ; StateDecode_tb                         ; --                ; --          ; StateDecode_tb       ;
+; EDA_TEST_BENCH_MODULE_NAME           ; Decoder_tb                             ; --                ; --          ; Decoder_tb           ;
+; EDA_TEST_BENCH_MODULE_NAME           ; GreenBlinkControl_tb                   ; --                ; --          ; GreenBlinkControl_tb ;
+; EDA_TEST_BENCH_MODULE_NAME           ; ComparatorGE4_tb                       ; --                ; --          ; ComparatorGE4_tb     ;
+; EDA_TEST_BENCH_NAME                  ; Decoder_tb                             ; --                ; --          ; eda_simulation       ;
+; EDA_TEST_BENCH_NAME                  ; DFF_1bit_tb                            ; --                ; --          ; eda_simulation       ;
+; EDA_TEST_BENCH_NAME                  ; Mux2to1_1bit_tb                        ; --                ; --          ; eda_simulation       ;
+; EDA_TEST_BENCH_NAME                  ; Mux2to1_4bit_tb                        ; --                ; --          ; eda_simulation       ;
+; EDA_TEST_BENCH_NAME                  ; Register4_tb                           ; --                ; --          ; eda_simulation       ;
+; EDA_TEST_BENCH_NAME                  ; ComparatorGE4_tb                       ; --                ; --          ; eda_simulation       ;
+; EDA_TEST_BENCH_NAME                  ; StateDecode_tb                         ; --                ; --          ; eda_simulation       ;
+; EDA_TEST_BENCH_NAME                  ; MainCode_tb                            ; --                ; --          ; eda_simulation       ;
+; EDA_TEST_BENCH_NAME                  ; LightTextDisplay_tb                    ; --                ; --          ; eda_simulation       ;
+; EDA_TEST_BENCH_NAME                  ; GreenBlinkControl_tb                   ; --                ; --          ; eda_simulation       ;
+; EDA_TEST_BENCH_NAME                  ; SevenSegDisplay_tb                     ; --                ; --          ; eda_simulation       ;
+; EDA_TEST_BENCH_NAME                  ; CounterUnit_tb                         ; --                ; --          ; eda_simulation       ;
+; EDA_TIME_SCALE                       ; 1 ps                                   ; --                ; --          ; eda_simulation       ;
+; MAX_CORE_JUNCTION_TEMP               ; 85                                     ; --                ; --          ; --                   ;
+; MIN_CORE_JUNCTION_TEMP               ; 0                                      ; --                ; --          ; --                   ;
+; PARTITION_COLOR                      ; -- (Not supported for targeted family) ; --                ; MainCode    ; Top                  ;
+; PARTITION_FITTER_PRESERVATION_LEVEL  ; -- (Not supported for targeted family) ; --                ; MainCode    ; Top                  ;
+; PARTITION_NETLIST_TYPE               ; -- (Not supported for targeted family) ; --                ; MainCode    ; Top                  ;
+; POWER_BOARD_THERMAL_MODEL            ; None (CONSERVATIVE)                    ; --                ; --          ; --                   ;
+; POWER_PRESET_COOLING_SOLUTION        ; 23 MM HEAT SINK WITH 200 LFPM AIRFLOW  ; --                ; --          ; --                   ;
+; PROJECT_OUTPUT_DIRECTORY             ; output_files                           ; --                ; --          ; --                   ;
+; TOP_LEVEL_ENTITY                     ; MainCode                               ; ELEC2665S2Project ; --          ; --                   ;
++--------------------------------------+----------------------------------------+-------------------+-------------+----------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------+
+; Flow Elapsed Time                                                                                                        ;
++----------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
++----------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Analysis & Synthesis ; 00:00:25     ; 1.0                     ; 4841 MB             ; 00:00:18                           ;
+; Fitter               ; 00:00:15     ; 1.0                     ; 5991 MB             ; 00:00:12                           ;
+; Assembler            ; 00:00:09     ; 1.0                     ; 4849 MB             ; 00:00:03                           ;
+; Timing Analyzer      ; 00:00:11     ; 1.0                     ; 4924 MB             ; 00:00:03                           ;
+; EDA Netlist Writer   ; 00:00:04     ; 1.0                     ; 4685 MB             ; 00:00:01                           ;
+; Total                ; 00:01:04     ; --                      ; --                  ; 00:00:37                           ;
++----------------------+--------------+-------------------------+---------------------+------------------------------------+
+
+
++------------------------------------------------------------------------------------+
+; Flow OS Summary                                                                    ;
++----------------------+------------------+------------+------------+----------------+
+; Module Name          ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
++----------------------+------------------+------------+------------+----------------+
+; Analysis & Synthesis ; UOL-PC-052419    ; Windows 10 ; 10.0       ; x86_64         ;
+; Fitter               ; UOL-PC-052419    ; Windows 10 ; 10.0       ; x86_64         ;
+; Assembler            ; UOL-PC-052419    ; Windows 10 ; 10.0       ; x86_64         ;
+; Timing Analyzer      ; UOL-PC-052419    ; Windows 10 ; 10.0       ; x86_64         ;
+; EDA Netlist Writer   ; UOL-PC-052419    ; Windows 10 ; 10.0       ; x86_64         ;
++----------------------+------------------+------------+------------+----------------+
+
+
+------------
+; Flow Log ;
+------------
+quartus_map --read_settings_files=on --write_settings_files=off ELEC2665S2Project -c ELEC2665S2Project
+quartus_fit --read_settings_files=off --write_settings_files=off ELEC2665S2Project -c ELEC2665S2Project
+quartus_asm --read_settings_files=off --write_settings_files=off ELEC2665S2Project -c ELEC2665S2Project
+quartus_sta ELEC2665S2Project -c ELEC2665S2Project
+quartus_eda --read_settings_files=off --write_settings_files=off ELEC2665S2Project -c ELEC2665S2Project
+
+
+

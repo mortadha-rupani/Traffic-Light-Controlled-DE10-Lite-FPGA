@@ -1,0 +1,550 @@
+Analysis & Synthesis report for ELEC2665S2Project
+Wed May 13 10:57:31 2026
+Quartus Prime Version 22.1std.2 Build 922 07/20/2023 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Registers Removed During Synthesis
+  9. General Register Statistics
+ 10. Port Connectivity Checks: "GreenBlinkControl:greenblink|Mux2to1_1bit:green_blink_mux"
+ 11. Port Connectivity Checks: "SevenSegDisplay:seg|bcd_to_7seg:segH"
+ 12. Port Connectivity Checks: "Decoder:dec|FourBitFullAdder:subtractor0"
+ 13. Port Connectivity Checks: "Decoder:dec|Mux2to1_4bit:ped_limit_mux"
+ 14. Port Connectivity Checks: "Decoder:dec|Mux2to1_4bit:normal_limit_mux"
+ 15. Port Connectivity Checks: "CoreLogic:core|PedestrianRequestLatch:ped_latch|Mux2to1_1bit:clear_mux"
+ 16. Port Connectivity Checks: "CoreLogic:core|CounterUnit:counter0|Mux2to1_4bit:mux0"
+ 17. Port Connectivity Checks: "CoreLogic:core|CounterUnit:counter0|FourBitFullAdder:inc0"
+ 18. Post-Synthesis Netlist Statistics for Top Partition
+ 19. Elapsed Time Per Partition
+ 20. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2023  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++-------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                        ;
++------------------------------------+------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Wed May 13 10:57:30 2026          ;
+; Quartus Prime Version              ; 22.1std.2 Build 922 07/20/2023 SC Lite Edition ;
+; Revision Name                      ; ELEC2665S2Project                              ;
+; Top-level Entity Name              ; MainCode                                       ;
+; Family                             ; MAX 10                                         ;
+; Total logic elements               ; 126                                            ;
+;     Total combinational functions  ; 126                                            ;
+;     Dedicated logic registers      ; 58                                             ;
+; Total registers                    ; 58                                             ;
+; Total pins                         ; 48                                             ;
+; Total virtual pins                 ; 0                                              ;
+; Total memory bits                  ; 0                                              ;
+; Embedded Multiplier 9-bit elements ; 0                                              ;
+; Total PLLs                         ; 0                                              ;
+; UFM blocks                         ; 0                                              ;
+; ADC blocks                         ; 0                                              ;
++------------------------------------+------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; 10M50DAF484C6GES   ;                    ;
+; Top-level entity name                                            ; MainCode           ; ELEC2665S2Project  ;
+; Family name                                                      ; MAX 10             ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 8           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 8           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-8         ;   0.0%      ;
++----------------------------+-------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                          ;
++----------------------------------+-----------------+------------------------+-------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path                                            ; Library ;
++----------------------------------+-----------------+------------------------+-------------------------------------------------------------------------+---------+
+; FourBitFullAdder.v               ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/FourBitFullAdder.v       ;         ;
+; MainCode.v                       ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v               ;         ;
+; ClockDivider.v                   ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/ClockDivider.v           ;         ;
+; CoreLogic.v                      ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/CoreLogic.v              ;         ;
+; CounterUnit.v                    ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/CounterUnit.v            ;         ;
+; Decoder.v                        ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Decoder.v                ;         ;
+; SevenSegDisplay.v                ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/SevenSegDisplay.v        ;         ;
+; OneBitFullAdder.v                ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/OneBitFullAdder.v        ;         ;
+; Mux2to1_1bit.v                   ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Mux2to1_1bit.v           ;         ;
+; Mux2to1_4bit.v                   ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Mux2to1_4bit.v           ;         ;
+; DFF_1bit.v                       ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/DFF_1bit.v               ;         ;
+; Register4.v                      ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Register4.v              ;         ;
+; ComparatorGE4.v                  ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/ComparatorGE4.v          ;         ;
+; bcd_to_7seg.v                    ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/bcd_to_7seg.v            ;         ;
+; binary_to_bcd.v                  ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/binary_to_bcd.v          ;         ;
+; StateDecode.v                    ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/StateDecode.v            ;         ;
+; LightTextDisplay.v               ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/LightTextDisplay.v       ;         ;
+; GreenBlinkControl.v              ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/GreenBlinkControl.v      ;         ;
+; PedestrianRequestLatch.v         ; yes             ; User Verilog HDL File  ; M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/PedestrianRequestLatch.v ;         ;
++----------------------------------+-----------------+------------------------+-------------------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary               ;
++---------------------------------------------+-------------+
+; Resource                                    ; Usage       ;
++---------------------------------------------+-------------+
+; Estimated Total logic elements              ; 126         ;
+;                                             ;             ;
+; Total combinational functions               ; 126         ;
+; Logic element usage by number of LUT inputs ;             ;
+;     -- 4 input functions                    ; 52          ;
+;     -- 3 input functions                    ; 21          ;
+;     -- <=2 input functions                  ; 53          ;
+;                                             ;             ;
+; Logic elements by mode                      ;             ;
+;     -- normal mode                          ; 79          ;
+;     -- arithmetic mode                      ; 47          ;
+;                                             ;             ;
+; Total registers                             ; 58          ;
+;     -- Dedicated logic registers            ; 58          ;
+;     -- I/O registers                        ; 0           ;
+;                                             ;             ;
+; I/O pins                                    ; 48          ;
+;                                             ;             ;
+; Embedded Multiplier 9-bit elements          ; 0           ;
+;                                             ;             ;
+; Maximum fan-out node                        ; rst_n~input ;
+; Maximum fan-out                             ; 58          ;
+; Total fan-out                               ; 629         ;
+; Average fan-out                             ; 2.25        ;
++---------------------------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                      ;
++------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+----------------------------------------------------------------------------------+------------------------+--------------+
+; Compilation Hierarchy Node               ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                                              ; Entity Name            ; Library Name ;
++------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+----------------------------------------------------------------------------------+------------------------+--------------+
+; |MainCode                                ; 126 (0)             ; 58 (0)                    ; 0           ; 0          ; 0            ; 0       ; 0         ; 48   ; 0            ; 0          ; |MainCode                                                                        ; MainCode               ; work         ;
+;    |ClockDivider:clkdiv|                 ; 90 (90)             ; 50 (50)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|ClockDivider:clkdiv                                                    ; ClockDivider           ; work         ;
+;    |CoreLogic:core|                      ; 17 (6)              ; 8 (3)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core                                                         ; CoreLogic              ; work         ;
+;       |CounterUnit:counter0|             ; 9 (0)               ; 4 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|CounterUnit:counter0                                    ; CounterUnit            ; work         ;
+;          |ComparatorGE4:cmp0|            ; 4 (4)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|CounterUnit:counter0|ComparatorGE4:cmp0                 ; ComparatorGE4          ; work         ;
+;          |Mux2to1_4bit:mux0|             ; 5 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|CounterUnit:counter0|Mux2to1_4bit:mux0                  ; Mux2to1_4bit           ; work         ;
+;             |Mux2to1_1bit:m0|            ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|CounterUnit:counter0|Mux2to1_4bit:mux0|Mux2to1_1bit:m0  ; Mux2to1_1bit           ; work         ;
+;             |Mux2to1_1bit:m1|            ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|CounterUnit:counter0|Mux2to1_4bit:mux0|Mux2to1_1bit:m1  ; Mux2to1_1bit           ; work         ;
+;             |Mux2to1_1bit:m2|            ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|CounterUnit:counter0|Mux2to1_4bit:mux0|Mux2to1_1bit:m2  ; Mux2to1_1bit           ; work         ;
+;             |Mux2to1_1bit:m3|            ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|CounterUnit:counter0|Mux2to1_4bit:mux0|Mux2to1_1bit:m3  ; Mux2to1_1bit           ; work         ;
+;          |Register4:reg0|                ; 0 (0)               ; 4 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|CounterUnit:counter0|Register4:reg0                     ; Register4              ; work         ;
+;             |DFF_1bit:ff0|               ; 0 (0)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|CounterUnit:counter0|Register4:reg0|DFF_1bit:ff0        ; DFF_1bit               ; work         ;
+;             |DFF_1bit:ff1|               ; 0 (0)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|CounterUnit:counter0|Register4:reg0|DFF_1bit:ff1        ; DFF_1bit               ; work         ;
+;             |DFF_1bit:ff2|               ; 0 (0)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|CounterUnit:counter0|Register4:reg0|DFF_1bit:ff2        ; DFF_1bit               ; work         ;
+;             |DFF_1bit:ff3|               ; 0 (0)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|CounterUnit:counter0|Register4:reg0|DFF_1bit:ff3        ; DFF_1bit               ; work         ;
+;       |PedestrianRequestLatch:ped_latch| ; 2 (0)               ; 1 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|PedestrianRequestLatch:ped_latch                        ; PedestrianRequestLatch ; work         ;
+;          |DFF_1bit:request_ff|           ; 0 (0)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|PedestrianRequestLatch:ped_latch|DFF_1bit:request_ff    ; DFF_1bit               ; work         ;
+;          |Mux2to1_1bit:clear_mux|        ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|CoreLogic:core|PedestrianRequestLatch:ped_latch|Mux2to1_1bit:clear_mux ; Mux2to1_1bit           ; work         ;
+;    |Decoder:dec|                         ; 8 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|Decoder:dec                                                            ; Decoder                ; work         ;
+;       |FourBitFullAdder:subtractor0|     ; 6 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|Decoder:dec|FourBitFullAdder:subtractor0                               ; FourBitFullAdder       ; work         ;
+;          |OneBitFullAdder:adder1|        ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|Decoder:dec|FourBitFullAdder:subtractor0|OneBitFullAdder:adder1        ; OneBitFullAdder        ; work         ;
+;          |OneBitFullAdder:adder2|        ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|Decoder:dec|FourBitFullAdder:subtractor0|OneBitFullAdder:adder2        ; OneBitFullAdder        ; work         ;
+;          |OneBitFullAdder:adder3|        ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|Decoder:dec|FourBitFullAdder:subtractor0|OneBitFullAdder:adder3        ; OneBitFullAdder        ; work         ;
+;          |OneBitFullAdder:adder4|        ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|Decoder:dec|FourBitFullAdder:subtractor0|OneBitFullAdder:adder4        ; OneBitFullAdder        ; work         ;
+;       |StateDecode:state_decode0|        ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|Decoder:dec|StateDecode:state_decode0                                  ; StateDecode            ; work         ;
+;    |GreenBlinkControl:greenblink|        ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|GreenBlinkControl:greenblink                                           ; GreenBlinkControl      ; work         ;
+;    |SevenSegDisplay:seg|                 ; 10 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|SevenSegDisplay:seg                                                    ; SevenSegDisplay        ; work         ;
+;       |LightTextDisplay:text|            ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|SevenSegDisplay:seg|LightTextDisplay:text                              ; LightTextDisplay       ; work         ;
+;       |bcd_to_7seg:segL|                 ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|SevenSegDisplay:seg|bcd_to_7seg:segL                                   ; bcd_to_7seg            ; work         ;
+;       |binary_to_bcd:bin2bcd0|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MainCode|SevenSegDisplay:seg|binary_to_bcd:bin2bcd0                             ; binary_to_bcd          ; work         ;
++------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+----------------------------------------------------------------------------------+------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++---------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                    ;
++---------------------------------------+-----------------------------------------------+
+; Register name                         ; Reason for Removal                            ;
++---------------------------------------+-----------------------------------------------+
+; ClockDivider:clkdiv|count_1Hz[0]      ; Merged with ClockDivider:clkdiv|count_sync[0] ;
+; ClockDivider:clkdiv|count_1Hz[1]      ; Merged with ClockDivider:clkdiv|count_sync[1] ;
+; Total Number of Removed Registers = 2 ;                                               ;
++---------------------------------------+-----------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 58    ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 58    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "GreenBlinkControl:greenblink|Mux2to1_1bit:green_blink_mux" ;
++------+-------+----------+-------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                     ;
++------+-------+----------+-------------------------------------------------------------+
+; d0   ; Input ; Info     ; Stuck at VCC                                                ;
++------+-------+----------+-------------------------------------------------------------+
+
+
++------------------------------------------------------------------+
+; Port Connectivity Checks: "SevenSegDisplay:seg|bcd_to_7seg:segH" ;
++------+-------+----------+----------------------------------------+
+; Port ; Type  ; Severity ; Details                                ;
++------+-------+----------+----------------------------------------+
+; A    ; Input ; Info     ; Stuck at GND                           ;
+; B    ; Input ; Info     ; Stuck at GND                           ;
+; C    ; Input ; Info     ; Stuck at GND                           ;
++------+-------+----------+----------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "Decoder:dec|FourBitFullAdder:subtractor0"                                            ;
++-------+--------+----------+-------------------------------------------------------------------------------------+
+; Port  ; Type   ; Severity ; Details                                                                             ;
++-------+--------+----------+-------------------------------------------------------------------------------------+
+; c_in  ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; c_out ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------+
+; Port Connectivity Checks: "Decoder:dec|Mux2to1_4bit:ped_limit_mux" ;
++------+-------+----------+------------------------------------------+
+; Port ; Type  ; Severity ; Details                                  ;
++------+-------+----------+------------------------------------------+
+; d1   ; Input ; Info     ; Stuck at VCC                             ;
++------+-------+----------+------------------------------------------+
+
+
++-----------------------------------------------------------------------+
+; Port Connectivity Checks: "Decoder:dec|Mux2to1_4bit:normal_limit_mux" ;
++----------+-------+----------+-----------------------------------------+
+; Port     ; Type  ; Severity ; Details                                 ;
++----------+-------+----------+-----------------------------------------+
+; d0[3]    ; Input ; Info     ; Stuck at VCC                            ;
+; d0[2]    ; Input ; Info     ; Stuck at GND                            ;
+; d0[1]    ; Input ; Info     ; Stuck at VCC                            ;
+; d0[0]    ; Input ; Info     ; Stuck at GND                            ;
+; d1[1..0] ; Input ; Info     ; Stuck at VCC                            ;
+; d1[3..2] ; Input ; Info     ; Stuck at GND                            ;
++----------+-------+----------+-----------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "CoreLogic:core|PedestrianRequestLatch:ped_latch|Mux2to1_1bit:clear_mux" ;
++------+-------+----------+--------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                  ;
++------+-------+----------+--------------------------------------------------------------------------+
+; d1   ; Input ; Info     ; Stuck at GND                                                             ;
++------+-------+----------+--------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------+
+; Port Connectivity Checks: "CoreLogic:core|CounterUnit:counter0|Mux2to1_4bit:mux0" ;
++------+-------+----------+---------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                 ;
++------+-------+----------+---------------------------------------------------------+
+; d1   ; Input ; Info     ; Stuck at GND                                            ;
++------+-------+----------+---------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "CoreLogic:core|CounterUnit:counter0|FourBitFullAdder:inc0"                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[3..1] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[0]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; c_in    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; c_out   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 48                          ;
+; cycloneiii_ff         ; 58                          ;
+;     CLR               ; 58                          ;
+; cycloneiii_lcell_comb ; 132                         ;
+;     arith             ; 47                          ;
+;         2 data inputs ; 46                          ;
+;         3 data inputs ; 1                           ;
+;     normal            ; 85                          ;
+;         0 data inputs ; 2                           ;
+;         1 data inputs ; 6                           ;
+;         2 data inputs ; 5                           ;
+;         3 data inputs ; 20                          ;
+;         4 data inputs ; 52                          ;
+;                       ;                             ;
+; Max LUT depth         ; 5.00                        ;
+; Average LUT depth     ; 3.34                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 22.1std.2 Build 922 07/20/2023 SC Lite Edition
+    Info: Processing started: Wed May 13 10:57:02 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off ELEC2665S2Project -c ELEC2665S2Project
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 8 of the 8 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file fourbitfulladder_tb.v
+    Info (12023): Found entity 1: FourBitFullAdder_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/FourBitFullAdder_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file fourbitfulladder.v
+    Info (12023): Found entity 1: FourBitFullAdder File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/FourBitFullAdder.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file maincode.v
+    Info (12023): Found entity 1: MainCode File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file clockdivider.v
+    Info (12023): Found entity 1: ClockDivider File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/ClockDivider.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file corelogic.v
+    Info (12023): Found entity 1: CoreLogic File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/CoreLogic.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file counterunit.v
+    Info (12023): Found entity 1: CounterUnit File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/CounterUnit.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file decoder.v
+    Info (12023): Found entity 1: Decoder File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Decoder.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file sevensegdisplay.v
+    Info (12023): Found entity 1: SevenSegDisplay File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/SevenSegDisplay.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file counterunit_tb.v
+    Info (12023): Found entity 1: CounterUnit_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/CounterUnit_tb.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file onebitfulladder.v
+    Info (12023): Found entity 1: OneBitFullAdder File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/OneBitFullAdder.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file onebitfulladder_tb.v
+    Info (12023): Found entity 1: OneBitFullAdder_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/OneBitFullAdder_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file mux2to1_1bit.v
+    Info (12023): Found entity 1: Mux2to1_1bit File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Mux2to1_1bit.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file mux2to1_4bit.v
+    Info (12023): Found entity 1: Mux2to1_4bit File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Mux2to1_4bit.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file dff_1bit.v
+    Info (12023): Found entity 1: DFF_1bit File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/DFF_1bit.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file register4.v
+    Info (12023): Found entity 1: Register4 File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Register4.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file comparatorge4.v
+    Info (12023): Found entity 1: ComparatorGE4 File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/ComparatorGE4.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file clockdivider_tb.v
+    Info (12023): Found entity 1: ClockDivider_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/ClockDivider_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file corelogic_tb.v
+    Info (12023): Found entity 1: CoreLogic_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/CoreLogic_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file decoder_tb.v
+    Info (12023): Found entity 1: Decoder_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Decoder_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file bcd_to_7seg.v
+    Info (12023): Found entity 1: bcd_to_7seg File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/bcd_to_7seg.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file bcd_to_7seg_tb.v
+    Info (12023): Found entity 1: bcd_to_7seg_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/bcd_to_7seg_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file binary_to_bcd.v
+    Info (12023): Found entity 1: binary_to_bcd File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/binary_to_bcd.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file binary_to_bcd_tb.v
+    Info (12023): Found entity 1: binary_to_bcd_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/binary_to_bcd_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file sevensegdisplay_tb.v
+    Info (12023): Found entity 1: SevenSegDisplay_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/SevenSegDisplay_tb.v Line: 3
+Warning (10259): Verilog HDL error at MainCode_tb.v(60): constant value overflow File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode_tb.v Line: 60
+Info (12021): Found 1 design units, including 1 entities, in source file maincode_tb.v
+    Info (12023): Found entity 1: MainCode_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file statedecode.v
+    Info (12023): Found entity 1: StateDecode File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/StateDecode.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file dff_1bit_tb.v
+    Info (12023): Found entity 1: DFF_1bit_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/DFF_1bit_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file mux2to1_1bit_tb.v
+    Info (12023): Found entity 1: Mux2to1_1bit_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Mux2to1_1bit_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file mux2to1_4bit_tb.v
+    Info (12023): Found entity 1: Mux2to1_4bit_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Mux2to1_4bit_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file register4_tb.v
+    Info (12023): Found entity 1: Register4_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Register4_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file comparatorge4_tb.v
+    Info (12023): Found entity 1: ComparatorGE4_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/ComparatorGE4_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file statedecode_tb.v
+    Info (12023): Found entity 1: StateDecode_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/StateDecode_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file lighttextdisplay.v
+    Info (12023): Found entity 1: LightTextDisplay File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/LightTextDisplay.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file lighttextdisplay_tb.v
+    Info (12023): Found entity 1: LightTextDisplay_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/LightTextDisplay_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file greenblinkcontrol.v
+    Info (12023): Found entity 1: GreenBlinkControl File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/GreenBlinkControl.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file greenblinkcontrol_tb.v
+    Info (12023): Found entity 1: GreenBlinkControl_tb File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/GreenBlinkControl_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file pedestrianrequestlatch.v
+    Info (12023): Found entity 1: PedestrianRequestLatch File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/PedestrianRequestLatch.v Line: 1
+Info (12127): Elaborating entity "MainCode" for the top level hierarchy
+Info (12128): Elaborating entity "ClockDivider" for hierarchy "ClockDivider:clkdiv" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 35
+Info (12128): Elaborating entity "CoreLogic" for hierarchy "CoreLogic:core" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 49
+Info (12128): Elaborating entity "CounterUnit" for hierarchy "CoreLogic:core|CounterUnit:counter0" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/CoreLogic.v Line: 31
+Info (12128): Elaborating entity "FourBitFullAdder" for hierarchy "CoreLogic:core|CounterUnit:counter0|FourBitFullAdder:inc0" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/CounterUnit.v Line: 23
+Info (12128): Elaborating entity "OneBitFullAdder" for hierarchy "CoreLogic:core|CounterUnit:counter0|FourBitFullAdder:inc0|OneBitFullAdder:adder1" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/FourBitFullAdder.v Line: 18
+Info (12128): Elaborating entity "ComparatorGE4" for hierarchy "CoreLogic:core|CounterUnit:counter0|ComparatorGE4:cmp0" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/CounterUnit.v Line: 30
+Info (12128): Elaborating entity "Mux2to1_4bit" for hierarchy "CoreLogic:core|CounterUnit:counter0|Mux2to1_4bit:mux0" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/CounterUnit.v Line: 38
+Info (12128): Elaborating entity "Mux2to1_1bit" for hierarchy "CoreLogic:core|CounterUnit:counter0|Mux2to1_4bit:mux0|Mux2to1_1bit:m0" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Mux2to1_4bit.v Line: 13
+Info (12128): Elaborating entity "Register4" for hierarchy "CoreLogic:core|CounterUnit:counter0|Register4:reg0" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/CounterUnit.v Line: 46
+Info (12128): Elaborating entity "DFF_1bit" for hierarchy "CoreLogic:core|CounterUnit:counter0|Register4:reg0|DFF_1bit:ff0" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Register4.v Line: 13
+Info (12128): Elaborating entity "PedestrianRequestLatch" for hierarchy "CoreLogic:core|PedestrianRequestLatch:ped_latch" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/CoreLogic.v Line: 39
+Info (12128): Elaborating entity "Decoder" for hierarchy "Decoder:dec" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 59
+Info (12128): Elaborating entity "StateDecode" for hierarchy "Decoder:dec|StateDecode:state_decode0" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/Decoder.v Line: 28
+Info (12128): Elaborating entity "SevenSegDisplay" for hierarchy "SevenSegDisplay:seg" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 78
+Info (12128): Elaborating entity "binary_to_bcd" for hierarchy "SevenSegDisplay:seg|binary_to_bcd:bin2bcd0" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/SevenSegDisplay.v Line: 33
+Info (12128): Elaborating entity "bcd_to_7seg" for hierarchy "SevenSegDisplay:seg|bcd_to_7seg:segL" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/SevenSegDisplay.v Line: 42
+Info (12128): Elaborating entity "LightTextDisplay" for hierarchy "SevenSegDisplay:seg|LightTextDisplay:text" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/SevenSegDisplay.v Line: 63
+Info (12128): Elaborating entity "GreenBlinkControl" for hierarchy "GreenBlinkControl:greenblink" File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 87
+Info (13014): Ignored 1 buffer(s)
+    Info (13019): Ignored 1 SOFT buffer(s)
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "HexH[1]" is stuck at GND File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 5
+    Warning (13410): Pin "HexH[2]" is stuck at GND File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 5
+    Warning (13410): Pin "HexH[6]" is stuck at VCC File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 5
+    Warning (13410): Pin "HexT2[2]" is stuck at VCC File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 7
+    Warning (13410): Pin "HexT2[3]" is stuck at VCC File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 7
+    Warning (13410): Pin "HexT3[0]" is stuck at VCC File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 8
+    Warning (13410): Pin "HexT3[4]" is stuck at GND File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 8
+    Warning (13410): Pin "HexT3[5]" is stuck at VCC File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 8
+    Warning (13410): Pin "HexT3[6]" is stuck at GND File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 8
+    Warning (13410): Pin "HexT4[1]" is stuck at VCC File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 9
+    Warning (13410): Pin "HexT4[4]" is stuck at GND File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 9
+    Warning (13410): Pin "HexT4[6]" is stuck at GND File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 9
+    Warning (13410): Pin "HexT5[4]" is stuck at GND File: M:/Quartus/ELEC2665S2Project/ELEC2665S2Project/MainCode.v Line: 10
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 174 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 3 input pins
+    Info (21059): Implemented 45 output pins
+    Info (21061): Implemented 126 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 16 warnings
+    Info: Peak virtual memory: 4841 megabytes
+    Info: Processing ended: Wed May 13 10:57:31 2026
+    Info: Elapsed time: 00:00:29
+    Info: Total CPU time (on all processors): 00:00:19
+
+
