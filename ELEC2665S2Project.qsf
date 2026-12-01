@@ -1,0 +1,272 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2022  Intel Corporation. All rights reserved.
+# Your use of Intel Corporation's design tools, logic functions 
+# and other software and tools, and any partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Intel Program License 
+# Subscription Agreement, the Intel Quartus Prime License Agreement,
+# the Intel FPGA IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Intel and sold by Intel or its authorized distributors.  Please
+# refer to the applicable agreement for further details, at
+# https://fpgasoftware.intel.com/eula.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Version 22.1std.0 Build 915 10/25/2022 SC Lite Edition
+# Date created = 14:32:02  March 26, 2026
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		ELEC2665S2Project_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Intel recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus Prime software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "MAX 10"
+set_global_assignment -name DEVICE 10M50DAF484C6GES
+set_global_assignment -name TOP_LEVEL_ENTITY MainCode
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 22.1STD.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "14:32:02  MARCH 26, 2026"
+set_global_assignment -name LAST_QUARTUS_VERSION "22.1std.2 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name BOARD "MAX 10 DE10 - Lite"
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name EDA_SIMULATION_TOOL "Questa Intel FPGA (Verilog)"
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id CounterUnit_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME CounterUnit_tb -section_id CounterUnit_tb
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id ClockDivider_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME ClockDivider_tb -section_id ClockDivider_tb
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id CoreLogic_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME CoreLogic_tb -section_id CoreLogic_tb
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id Decoder_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME Decoder_tb -section_id Decoder_tb
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id bcd_to_7seg_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME bcd_to_7seg_tb -section_id bcd_to_7seg_tb
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id binary_to_bcd_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME binary_to_bcd_tb -section_id binary_to_bcd_tb
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id SevenSegDisplay_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME SevenSegDisplay_tb -section_id SevenSegDisplay_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE ClockDivider_tb.v -section_id ClockDivider_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE CoreLogic_tb.v -section_id CoreLogic_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE bcd_to_7seg_tb.v -section_id bcd_to_7seg_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE binary_to_bcd_tb.v -section_id binary_to_bcd_tb
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id MainCode_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME MainCode_tb -section_id MainCode_tb
+set_location_assignment PIN_P11 -to CLK_50MHz
+set_location_assignment PIN_C10 -to rst_n
+set_location_assignment PIN_A8 -to Red
+set_location_assignment PIN_A10 -to Green
+set_location_assignment PIN_A9 -to Amber
+set_location_assignment PIN_C14 -to HexL[0]
+set_location_assignment PIN_E15 -to HexL[1]
+set_location_assignment PIN_C15 -to HexL[2]
+set_location_assignment PIN_C16 -to HexL[3]
+set_location_assignment PIN_E16 -to HexL[4]
+set_location_assignment PIN_D17 -to HexL[5]
+set_location_assignment PIN_C17 -to HexL[6]
+set_location_assignment PIN_C18 -to HexH[0]
+set_location_assignment PIN_D18 -to HexH[1]
+set_location_assignment PIN_E18 -to HexH[2]
+set_location_assignment PIN_B16 -to HexH[3]
+set_location_assignment PIN_A17 -to HexH[4]
+set_location_assignment PIN_A18 -to HexH[5]
+set_location_assignment PIN_B17 -to HexH[6]
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
+set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
+set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
+set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH MainCode_tb -section_id eda_simulation
+set_global_assignment -name EDA_TEST_BENCH_NAME Decoder_tb -section_id eda_simulation
+set_global_assignment -name VERILOG_FILE FourBitFullAdder_tb.v
+set_global_assignment -name VERILOG_FILE FourBitFullAdder.v
+set_global_assignment -name VERILOG_FILE MainCode.v
+set_global_assignment -name VERILOG_FILE ClockDivider.v
+set_global_assignment -name VERILOG_FILE CoreLogic.v
+set_global_assignment -name VERILOG_FILE CounterUnit.v
+set_global_assignment -name VERILOG_FILE Decoder.v
+set_global_assignment -name VERILOG_FILE SevenSegDisplay.v
+set_global_assignment -name VERILOG_FILE CounterUnit_tb.v
+set_global_assignment -name VERILOG_FILE OneBitFullAdder.v
+set_global_assignment -name VERILOG_FILE OneBitFullAdder_tb.v
+set_global_assignment -name VERILOG_FILE Mux2to1_1bit.v
+set_global_assignment -name VERILOG_FILE Mux2to1_4bit.v
+set_global_assignment -name VERILOG_FILE DFF_1bit.v
+set_global_assignment -name VERILOG_FILE Register4.v
+set_global_assignment -name VERILOG_FILE ComparatorGE4.v
+set_global_assignment -name VERILOG_FILE ClockDivider_tb.v
+set_global_assignment -name VERILOG_FILE CoreLogic_tb.v
+set_global_assignment -name VERILOG_FILE Decoder_tb.v
+set_global_assignment -name VERILOG_FILE bcd_to_7seg.v
+set_global_assignment -name VERILOG_FILE bcd_to_7seg_tb.v
+set_global_assignment -name VERILOG_FILE binary_to_bcd.v
+set_global_assignment -name VERILOG_FILE binary_to_bcd_tb.v
+set_global_assignment -name VERILOG_FILE SevenSegDisplay_tb.v
+set_global_assignment -name VERILOG_FILE MainCode_tb.v
+set_global_assignment -name VERILOG_FILE StateDecode.v
+set_global_assignment -name VERILOG_FILE DFF_1bit_tb.v
+set_global_assignment -name EDA_TEST_BENCH_NAME DFF_1bit_tb -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id DFF_1bit_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME DFF_1bit_tb -section_id DFF_1bit_tb
+set_global_assignment -name VERILOG_FILE Mux2to1_1bit_tb.v
+set_global_assignment -name EDA_TEST_BENCH_NAME Mux2to1_1bit_tb -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id Mux2to1_1bit_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME Mux2to1_1bit_tb -section_id Mux2to1_1bit_tb
+set_global_assignment -name VERILOG_FILE Mux2to1_4bit_tb.v
+set_global_assignment -name EDA_TEST_BENCH_NAME Mux2to1_4bit_tb -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id Mux2to1_4bit_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME Mux2to1_4bit_tb -section_id Mux2to1_4bit_tb
+set_global_assignment -name VERILOG_FILE Register4_tb.v
+set_global_assignment -name EDA_TEST_BENCH_NAME Register4_tb -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id Register4_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME Register4_tb -section_id Register4_tb
+set_global_assignment -name VERILOG_FILE ComparatorGE4_tb.v
+set_global_assignment -name EDA_TEST_BENCH_NAME ComparatorGE4_tb -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id ComparatorGE4_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME ComparatorGE4_tb -section_id ComparatorGE4_tb
+set_global_assignment -name VERILOG_FILE StateDecode_tb.v
+set_global_assignment -name EDA_TEST_BENCH_NAME StateDecode_tb -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id StateDecode_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME StateDecode_tb -section_id StateDecode_tb
+set_global_assignment -name EDA_TEST_BENCH_NAME MainCode_tb -section_id eda_simulation
+set_global_assignment -name VERILOG_FILE LightTextDisplay.v
+set_global_assignment -name VERILOG_FILE LightTextDisplay_tb.v
+set_global_assignment -name EDA_TEST_BENCH_NAME LightTextDisplay_tb -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id LightTextDisplay_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME LightTextDisplay_tb -section_id LightTextDisplay_tb
+set_global_assignment -name VERILOG_FILE GreenBlinkControl.v
+set_global_assignment -name VERILOG_FILE GreenBlinkControl_tb.v
+set_global_assignment -name EDA_TEST_BENCH_NAME GreenBlinkControl_tb -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id GreenBlinkControl_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME GreenBlinkControl_tb -section_id GreenBlinkControl_tb
+set_global_assignment -name EDA_TEST_BENCH_NAME SevenSegDisplay_tb -section_id eda_simulation
+set_global_assignment -name VERILOG_FILE PedestrianRequestLatch.v
+set_location_assignment PIN_B20 -to HexT2[0]
+set_location_assignment PIN_A20 -to HexT2[1]
+set_location_assignment PIN_B19 -to HexT2[2]
+set_location_assignment PIN_A21 -to HexT2[3]
+set_location_assignment PIN_B21 -to HexT2[4]
+set_location_assignment PIN_C22 -to HexT2[5]
+set_location_assignment PIN_B22 -to HexT2[6]
+set_location_assignment PIN_F21 -to HexT3[0]
+set_location_assignment PIN_E22 -to HexT3[1]
+set_location_assignment PIN_E21 -to HexT3[2]
+set_location_assignment PIN_C19 -to HexT3[3]
+set_location_assignment PIN_C20 -to HexT3[4]
+set_location_assignment PIN_D19 -to HexT3[5]
+set_location_assignment PIN_E17 -to HexT3[6]
+set_location_assignment PIN_F18 -to HexT4[0]
+set_location_assignment PIN_E20 -to HexT4[1]
+set_location_assignment PIN_E19 -to HexT4[2]
+set_location_assignment PIN_J18 -to HexT4[3]
+set_location_assignment PIN_H19 -to HexT4[4]
+set_location_assignment PIN_F19 -to HexT4[5]
+set_location_assignment PIN_F20 -to HexT4[6]
+set_location_assignment PIN_J20 -to HexT5[0]
+set_location_assignment PIN_K20 -to HexT5[1]
+set_location_assignment PIN_L18 -to HexT5[2]
+set_location_assignment PIN_N18 -to HexT5[3]
+set_location_assignment PIN_M20 -to HexT5[4]
+set_location_assignment PIN_N19 -to HexT5[5]
+set_location_assignment PIN_N20 -to HexT5[6]
+set_location_assignment PIN_A7 -to PedButton
+set_global_assignment -name EDA_TEST_BENCH_NAME CounterUnit_tb -section_id eda_simulation
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Amber
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLK_50MHz
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Green
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexH[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexH[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexH[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexH[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexH[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexH[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexH[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexH
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexL[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexL[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexL[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexL[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexL[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexL[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Red
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rst_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexL[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexL
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT2[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT2[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT2[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT2[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT2[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT2[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT2[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT3[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT3[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT3[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT3[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT3[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT3[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT3[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT4[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT4[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT4[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT4[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT4[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT4[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT4[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT5[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT5[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT5[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT5[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT5[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT5[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HexT5[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to PedButton
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name VERILOG_FILE PedestrianRequestLatch_tb.v
+set_global_assignment -name EDA_TEST_BENCH_FILE Decoder_tb.v -section_id Decoder_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE DFF_1bit_tb.v -section_id DFF_1bit_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE Mux2to1_1bit_tb.v -section_id Mux2to1_1bit_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE Mux2to1_4bit_tb.v -section_id Mux2to1_4bit_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE Register4_tb.v -section_id Register4_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE ComparatorGE4_tb.v -section_id ComparatorGE4_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE StateDecode_tb.v -section_id StateDecode_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE MainCode_tb.v -section_id MainCode_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE LightTextDisplay_tb.v -section_id LightTextDisplay_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE GreenBlinkControl_tb.v -section_id GreenBlinkControl_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE SevenSegDisplay_tb.v -section_id SevenSegDisplay_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE CounterUnit_tb.v -section_id CounterUnit_tb
+set_global_assignment -name EDA_TEST_BENCH_NAME PedestrianRequestLatch_tb -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id PedestrianRequestLatch_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME PedestrianRequestLatch_tb -section_id PedestrianRequestLatch_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE PedestrianRequestLatch_tb.v -section_id PedestrianRequestLatch_tb
+set_global_assignment -name EDA_TEST_BENCH_NAME ClockDivider_tb -section_id eda_simulation
+set_global_assignment -name EDA_TEST_BENCH_NAME CoreLogic_tb -section_id eda_simulation
+set_global_assignment -name EDA_TEST_BENCH_NAME FourBitFullAdder_tb -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id FourBitFullAdder_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME FourBitFullAdder_tb -section_id FourBitFullAdder_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE FourBitFullAdder_tb.v -section_id FourBitFullAdder_tb
+set_global_assignment -name EDA_TEST_BENCH_NAME OneBitFullAdder_tb -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id OneBitFullAdder_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME OneBitFullAdder_tb -section_id OneBitFullAdder_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE OneBitFullAdder_tb.v -section_id OneBitFullAdder_tb
+set_global_assignment -name EDA_TEST_BENCH_NAME binary_to_bcd_tb -section_id eda_simulation
+set_global_assignment -name EDA_TEST_BENCH_NAME bcd_to_7seg_tb -section_id eda_simulation
